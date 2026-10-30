@@ -52,5 +52,5 @@ npx vercel --prod
 
 ## Sobre os arquivos de logo
 
-- `public/logos/logo-lettering-bw.png` é derivada do arquivo original, que tinha o xadrez de "transparência" gravado nos pixels. O fundo foi removido e as margens vazias foram cortadas.
+- `public/logos/logo-lettering-color.png` é o arquivo original com as margens vazias cortadas, para a logo ficar centralizada na página.
 - `src/app/favicon.ico` é derivado de `logo-symbol.ico`, em formato quadrado e com os tamanhos 16, 32, 48 e 256.

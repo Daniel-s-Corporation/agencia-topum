@@ -29,10 +29,10 @@ export function Landing({ revealed }: { revealed: boolean }) {
         <motion.div {...entrance(0.15)} className="w-full max-w-2xl">
           <h1>
             <Image
-              src="/logos/logo-lettering-bw.png"
+              src="/logos/logo-lettering-color.png"
               alt="Agência Topum"
-              width={1948}
-              height={748}
+              width={1902}
+              height={728}
               priority
               sizes="(max-width: 720px) 100vw, 672px"
               className="h-auto w-full"
