@@ -1,29 +1,176 @@
 @import "tailwindcss";
 
+/* Synthwave Neon palette. Balance: ~65% darks, ~25% purple/magenta, ~10% neon pink and blue. */
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
-  --brand-yellow: #ffd000;
-  --brand-green: #2ee600;
+  /* backgrounds */
+  --night: #04193b; /* Midnight Blue: main background */
+  --plum: #281e4f; /* Deep Purple: secondary background */
+  --violet: #4b235c; /* Cosmic Violet */
+  /* neon pink */
+  --magenta: #951555;
+  --pink: #c02885; /* primary buttons */
+  --sunset: #f675bd; /* hover, highlighted titles */
+  /* cyber blue */
+  --storm: #313760; /* borders and dividers */
+  --indigo: #5d548d;
+  --neon: #6c71a8; /* graphic elements */
+  /* transitions */
+  --haze: #8c579a;
+  --retro: #a63481;
+  --lavender: #b57eb6;
+  /* text on dark */
+  --ink: #f1ecfa;
+  /* text on solid accent buttons */
+  --on-accent: #f1ecfa;
+  --grid-line: color-mix(in srgb, var(--neon) 9%, transparent);
+  color-scheme: dark;
+}
+
+/*
+ * "Simples" theme: #3C4044 charcoal, #DDDDCD paper, #FD7B41 orange, #EDBF9B peach.
+ * The same roles as above, so every section follows the switch; the in-between
+ * shades are mixes of those four.
+ */
+:root[data-theme="simple"] {
+  --night: #3c4044; /* main background */
+  --plum: #34383b; /* secondary background */
+  --violet: #4a4e52;
+  --magenta: #c8622f;
+  --pink: #fd7b41; /* primary buttons */
+  --sunset: #edbf9b; /* hover, highlighted titles */
+  --storm: #55595c; /* borders and dividers */
+  --indigo: #6b6f71;
+  --neon: #a7a89c; /* graphic elements */
+  --haze: #d99a74;
+  --retro: #f28b58;
+  --lavender: #c9c9b9;
+  --ink: #ddddcd;
+  --on-accent: #3c4044;
+  --grid-line: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+/*
+ * "Gossamer" theme, the light one: #FAFAFA paper, #CDCDCF mist, #2BCFCE teal,
+ * #939599 graphite, #EC4D25 vermilion. Body text needs more contrast on white than
+ * #939599 gives, so --ink is that graphite taken much darker.
+ */
+:root[data-theme="gossamer"] {
+  --night: #fafafa; /* main background */
+  --plum: #f1f1f2; /* secondary background */
+  --violet: #e6e6e8;
+  --magenta: #c93b17;
+  --pink: #ec4d25; /* primary buttons */
+  --sunset: #ec4d25; /* hover, highlighted titles */
+  --storm: #cdcdcf; /* borders and dividers */
+  --indigo: #939599;
+  --neon: #2bcfce; /* graphic elements */
+  --haze: #f08a6c;
+  --retro: #e0603d;
+  --lavender: #1aa9a8;
+  --ink: #2b2d31;
+  --on-accent: #fafafa;
+  --grid-line: color-mix(in srgb, var(--indigo) 14%, transparent);
+  color-scheme: light;
+}
+
+/*
+ * The hero sits on a dark film, so in the light theme it keeps a dark scrim and
+ * light text while the accents still follow the theme.
+ */
+:root[data-theme="gossamer"] .on-video {
+  --night: #17191c;
+  --plum: #202226;
+  --storm: #4a4d52;
+  --ink: #fafafa;
+}
+
+/* Theme switch crossfade, where the browser supports view transitions. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-brand-yellow: var(--brand-yellow);
-  --color-brand-green: var(--brand-green);
-  --font-sans: var(--font-geist-sans);
+  --color-night: var(--night);
+  --color-plum: var(--plum);
+  --color-violet: var(--violet);
+  --color-magenta: var(--magenta);
+  --color-pink: var(--pink);
+  --color-sunset: var(--sunset);
+  --color-storm: var(--storm);
+  --color-indigo: var(--indigo);
+  --color-neon: var(--neon);
+  --color-haze: var(--haze);
+  --color-retro: var(--retro);
+  --color-lavender: var(--lavender);
+  --color-ink: var(--ink);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-nunito-sans);
+  --font-heading: var(--font-manrope);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--night);
+  color: var(--ink);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-/* The landing page is the whole experience for visitors who opt out of motion. */
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+.font-heading {
+  letter-spacing: -0.025em;
+}
+
+/* Small uppercase labels: the "HUD" voice of the page. */
+.label {
+  font-family: var(--font-manrope);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--sunset), var(--lavender) 55%, var(--neon));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Thin grid used as a texture in the darker sections. */
+.cyber-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* CRT scanlines, kept faint so they read as texture, not effect. */
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.025) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+/* The page is the whole experience for visitors who opt out of motion. */
 @media (prefers-reduced-motion: reduce) {
-  [data-intro] {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-splash] {
     display: none;
   }
 }
