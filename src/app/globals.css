@@ -165,6 +165,72 @@ section[id] {
   );
 }
 
+/*
+ * Method mountain: colors of the live layers over the painting (sun, route core,
+ * camps). Snow-white camps stay light even where --ink is dark.
+ */
+.method-mountain {
+  --mtn-sun: #951555;
+  --mtn-route: #ffe3f2;
+  --mtn-node: #ffffff;
+}
+:root[data-theme="simple"] .method-mountain {
+  --mtn-sun: #fd7b41;
+  --mtn-route: #fff1e4;
+  --mtn-node: #ddddcd;
+}
+:root[data-theme="gossamer"] .method-mountain {
+  --mtn-sun: #f6b3a0;
+  --mtn-route: #fff4ef;
+  --mtn-node: #ffffff;
+}
+
+.mm-camp {
+  cursor: pointer;
+}
+/* The painting keeps its own colors in Synthwave and is re-toned for the others. */
+:root[data-theme="simple"] .mm-art {
+  filter: url(#mm-tone-simple);
+}
+:root[data-theme="gossamer"] .mm-art {
+  filter: url(#mm-tone-gossamer);
+}
+.mm-node,
+.mm-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mm-node {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mm-camp[data-active] .mm-node {
+  transform: scale(1.3);
+}
+.mm-pulse {
+  opacity: 0;
+  animation: mm-pulse 2.6s ease-out infinite;
+}
+.mm-camp[data-active] .mm-pulse {
+  animation-duration: 1.2s;
+}
+@keyframes mm-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.mm-tip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.mm-camp[data-active] .mm-tip {
+  opacity: 1;
+}
 /* The page is the whole experience for visitors who opt out of motion. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -172,5 +238,67 @@ section[id] {
   }
   [data-splash] {
     display: none;
+  }
+  .mm-pulse {
+    animation: none;
+  }
+}
+
+/*
+ * Soluções: "fan" deck, inspired by the Little Gallery pattern. On large screens the
+ * plan cards overlap like a hand of cards; hovering (or tabbing into) one lifts it
+ * straight and pushes the cards after it right and the ones before it left, all with
+ * sibling selectors. Below lg the list stays a plain grid.
+ */
+@media (min-width: 1024px) {
+  .fan {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    padding-top: 2.5rem;
+  }
+  .fan > li {
+    --shift: 5.5rem;
+    position: relative;
+    flex: 0 0 var(--card-w, 19rem);
+    z-index: var(--i);
+  }
+  .fan > li + li {
+    margin-left: calc(var(--overlap, 4rem) * -1);
+  }
+  .fan-card {
+    /* spread around the middle card: -1.5, -0.5, 0.5, 1.5 for four cards */
+    --off: calc(var(--i) - (var(--n) - 1) / 2);
+    --r: calc(var(--off) * 5deg);
+    --y: calc(var(--off) * var(--off) * 0.9rem);
+    height: 100%;
+    transform-origin: 50% 120%;
+    transform: translateY(var(--y)) rotate(var(--r));
+    box-shadow: -18px 10px 40px -18px rgb(0 0 0 / 0.55);
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+  .fan > li:is(:hover, :focus-within) {
+    z-index: 20;
+  }
+  .fan > li:is(:hover, :focus-within) > .fan-card {
+    transform: translateY(-1.75rem) rotate(0deg) scale(1.05);
+    box-shadow: 0 30px 70px -25px rgb(0 0 0 / 0.7);
+  }
+  .fan > li:is(:hover, :focus-within) ~ li > .fan-card {
+    transform: translateX(var(--shift)) translateY(var(--y)) rotate(calc(var(--r) + 4deg));
+  }
+  .fan > li:has(~ li:is(:hover, :focus-within)) > .fan-card {
+    transform: translateX(calc(var(--shift) * -1)) translateY(var(--y)) rotate(calc(var(--r) - 4deg));
+  }
+  .fan:has(> li:is(:hover, :focus-within)) > li:not(:hover, :focus-within) > .fan-card {
+    filter: brightness(0.7) saturate(0.85);
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .fan-card {
+    transition: none;
   }
 }

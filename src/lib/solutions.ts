@@ -1,9 +1,13 @@
 // Plans from Documentacao/products.json. Prices are deliberately left out of the site:
 // scope and price are defined in the business analysis conversation.
 
+/** Plan level shared by both categories: 1 bronze, 2 gold, 3 diamond, 4 bespoke. */
+export type Tier = 1 | 2 | 3 | 4;
+
 export type Plan = {
   id: string;
   name: string;
+  tier: Tier;
   tagline: string;
   estimate?: string;
   services: string[];
@@ -28,6 +32,7 @@ export const SOLUTIONS: SolutionCategory[] = [
     plans: [
       {
         id: "web-1",
+        tier: 1,
         name: "Basic",
         estimate: "1 a 2 semanas",
         tagline: "Para quem já tem uma empresa ou produto e quer ser encontrado(a) no Google.",
@@ -35,6 +40,7 @@ export const SOLUTIONS: SolutionCategory[] = [
       },
       {
         id: "web-2",
+        tier: 2,
         name: "Premium",
         estimate: "2 a 4 semanas",
         highlight: true,
@@ -49,6 +55,7 @@ export const SOLUTIONS: SolutionCategory[] = [
       },
       {
         id: "web-3",
+        tier: 3,
         name: "Deluxe",
         estimate: "4 a 8 semanas",
         tagline: "Para quem deseja construir um negócio online de venda de produtos físicos ou digitais.",
@@ -62,6 +69,7 @@ export const SOLUTIONS: SolutionCategory[] = [
       },
       {
         id: "web-4",
+        tier: 4,
         name: "Unlimited",
         estimate: "A consultar",
         tagline: "Para quem gostaria de uma assessoria personalizada para a construção de uma marca.",
@@ -78,6 +86,7 @@ export const SOLUTIONS: SolutionCategory[] = [
     plans: [
       {
         id: "content-1",
+        tier: 1,
         name: "Produção",
         tagline: "Para quem já sabe o que quer comunicar e precisa de alguém para executar.",
         services: [
@@ -90,6 +99,7 @@ export const SOLUTIONS: SolutionCategory[] = [
       },
       {
         id: "content-2",
+        tier: 2,
         name: "Estratégico",
         highlight: true,
         tagline: "Para empresas que precisam de direcionamento e produção profissional.",
@@ -105,6 +115,7 @@ export const SOLUTIONS: SolutionCategory[] = [
       },
       {
         id: "content-3",
+        tier: 3,
         name: "Diretor de Conteúdo",
         tagline:
           "Para empresas que querem terceirizar boa parte da produção e operação de conteúdo.",
@@ -124,3 +135,15 @@ export const SOLUTIONS: SolutionCategory[] = [
     ],
   },
 ];
+
+export type PlanEntry = Plan & { category: SolutionCategory };
+
+/**
+ * All plans in one list, alternating categories level by level:
+ * web 1, content 1, web 2, content 2, ... so both fronts read side by side.
+ */
+export const PLANS_BY_TIER: PlanEntry[] = ([1, 2, 3, 4] as Tier[]).flatMap((tier) =>
+  SOLUTIONS.flatMap((category) =>
+    category.plans.filter((p) => p.tier === tier).map((p) => ({ ...p, category })),
+  ),
+);

@@ -1,45 +1,29 @@
 "use client";
 
-import { useInView } from "motion/react";
-import { useRef } from "react";
-import { LogoConstruction } from "@/components/logo-construction";
+import { LuFingerprint, LuLayers, LuShieldCheck } from "react-icons/lu";
+import { PhoneBuild } from "@/components/phone-build";
 import { HorizonLine, Reveal, SectionLabel, SectionTitle, panel } from "@/components/ui";
 
 const PILLARS = [
   {
     n: "01",
     title: "Reconhecível",
+    Icon: LuFingerprint,
     text: "Personalidade para ser lembrada entre tantas opções parecidas. Quem não se diferencia disputa só no preço.",
   },
   {
     n: "02",
     title: "Coerente",
+    Icon: LuLayers,
     text: "A mesma mensagem no post, na página, na resposta e no pós-venda. Cada contato confirma o anterior.",
   },
   {
     n: "03",
     title: "Confiável",
+    Icon: LuShieldCheck,
     text: "Quando a comunicação parece improvisada, o cliente presume que a entrega também é. Clareza gera confiança.",
   },
 ];
-
-const BLUEPRINT = [
-  ["Montanhas", "Evolução, superação e grandes conquistas."],
-  ["Letra A", "A inicial da marca, com força e presença."],
-  ["Base sólida", "Estabilidade e confiança para ir mais longe."],
-  ["Proporção áurea", "Equilíbrio entre forma e função."],
-];
-
-function Blueprint() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-120px" });
-  return (
-    <div ref={ref} className={`${panel} cyber-grid relative grid place-items-center overflow-hidden px-6 py-12 sm:px-12`}>
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--pink)_18%,transparent),transparent_65%)]" />
-      <LogoConstruction play={inView} keepGuides className="relative w-full max-w-lg" />
-    </div>
-  );
-}
 
 export function Essence() {
   return (
@@ -68,52 +52,52 @@ export function Essence() {
           </Reveal>
         </div>
 
-        <ul className="mt-16 grid gap-4 sm:mt-20 md:grid-cols-3">
+        <ul className="mt-20 grid gap-x-4 gap-y-12 sm:mt-24 md:grid-cols-3">
           {PILLARS.map((p, i) => (
             <Reveal
               as="li"
               key={p.n}
               delay={i * 0.1}
-              className={`${panel} group relative overflow-hidden p-8 transition-colors duration-500 hover:border-haze sm:p-10`}
+              className="h-full"
             >
-              <span
-                aria-hidden
-                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sunset to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              />
-              <span className="font-heading text-sm font-semibold text-sunset">{p.n}</span>
-              <h3 className="font-heading mt-10 text-2xl font-semibold text-ink">{p.title}</h3>
-              <p className="mt-3 text-ink/65">{p.text}</p>
+              <div
+                className={`${panel} group relative h-full p-8 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-haze hover:shadow-[0_24px_48px_-20px_rgba(246,117,189,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-10`}
+              >
+                <span
+                  aria-hidden
+                  className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sunset to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                />
+                <span
+                  aria-hidden
+                  className="absolute left-1/2 top-0 z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-storm bg-plum text-sunset shadow-[0_0_24px_-6px_var(--sunset)] transition-colors duration-500 group-hover:border-sunset"
+                >
+                  <p.Icon className="h-6 w-6" strokeWidth={1.75} />
+                </span>
+                <span className="font-heading text-sm font-semibold text-sunset">{p.n}</span>
+                <h3 className="font-heading mt-10 text-2xl font-semibold text-ink">{p.title}</h3>
+                <p className="mt-3 text-ink/65">{p.text}</p>
+              </div>
             </Reveal>
           ))}
         </ul>
 
-        <div className="mt-24 grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
-          <Reveal>
-            <Blueprint />
-          </Reveal>
-          <Reveal delay={0.1}>
+        <Reveal>
+          <PhoneBuild>
             <p className="label text-lavender">Marca com fundamento</p>
             <h3 className="font-heading mt-4 text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-              Fazemos com a sua marca o que fizemos com a nossa
+              Sua marca é mais do que um logo. É o que ela representa.
             </h3>
             <p className="mt-4 text-ink/70">
-              Cada traço do símbolo TOPUM tem um porquê. É esse o cuidado que levamos para o seu
-              guia de estilo: menos achismo, mais direção.
+              Uma marca precisa traduzir a essência do seu negócio, comunicar o valor do que você
+              oferece e construir uma percepção consistente em cada ponto de contato. Por isso, cada
+              escolha visual tem um propósito: transformar estratégia em identidade, e identidade em
+              reconhecimento.
             </p>
-            <dl className="mt-8 grid grid-cols-2 gap-6">
-              {BLUEPRINT.map(([t, d]) => (
-                <div key={t} className="border-t border-storm pt-3">
-                  <dt className="label text-sunset">{t}</dt>
-                  <dd className="mt-1.5 text-sm text-ink/65">{d}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
+          </PhoneBuild>
+        </Reveal>
       </div>
 
-      <div className="relative overflow-hidden border-y border-storm bg-[linear-gradient(90deg,var(--night)_0%,var(--violet)_50%,var(--pink)_100%)] py-14 text-center sm:py-20">
-        <div aria-hidden className="scanlines absolute inset-0" />
+      <div className="relative overflow-hidden border-y border-storm bg-[linear-gradient(90deg,var(--night)_0%,var(--plum)_50%,var(--night)_100%)] py-14 text-center sm:py-20">
         <p className="font-heading relative px-5 text-3xl font-light tracking-tight text-ink sm:text-5xl">
           “Quem tem direção <span className="font-semibold">constrói marca.</span>”
         </p>

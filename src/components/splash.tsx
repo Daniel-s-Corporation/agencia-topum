@@ -6,7 +6,8 @@ import { DRAW_EASE, LogoConstruction } from "@/components/logo-construction";
 import { LETTERING_WORD, WORD_VIEWBOX } from "@/lib/logo-paths";
 
 const WORD_AT = 2.6;
-const HOLD_UNTIL = 3.6;
+// Long enough after the tagline lands for it to be read.
+const HOLD_UNTIL = 4.4;
 
 /**
  * Full-screen intro: the TOPUM symbol is drafted over its blueprint, base first,
@@ -51,29 +52,35 @@ export function Splash({ onDone }: { onDone: () => void }) {
 
           <LogoConstruction play className="relative w-[min(78vw,34rem)]" />
 
-          <motion.svg
-            viewBox={WORD_VIEWBOX}
-            className="relative w-[min(52vw,18rem)] text-ink"
-            initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0 }}
-            animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
-            transition={{ duration: 0.7, delay: WORD_AT, ease: DRAW_EASE }}
-            onAnimationComplete={() => {
-              // Animations only advance on painted frames, so a background tab
-              // plays the whole intro on return instead of skipping it.
-              setTimeout(() => setVisible(false), (HOLD_UNTIL - WORD_AT - 0.7) * 1000);
-            }}
-          >
-            <path d={LETTERING_WORD} fill="currentColor" fillRule="evenodd" />
-          </motion.svg>
+          {/* Wordmark and tagline sit close together, as one signature. */}
+          <div className="relative flex flex-col items-center gap-4">
+            <motion.svg
+              viewBox={WORD_VIEWBOX}
+              className="w-[min(52vw,18rem)] text-ink"
+              initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0 }}
+              animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+              transition={{ duration: 0.7, delay: WORD_AT, ease: DRAW_EASE }}
+              onAnimationComplete={() => {
+                // Animations only advance on painted frames, so a background tab
+                // plays the whole intro on return instead of skipping it.
+                setTimeout(
+                  () => setVisible(false),
+                  (HOLD_UNTIL - WORD_AT - 0.7) * 1000,
+                );
+              }}
+            >
+              <path d={LETTERING_WORD} fill="currentColor" fillRule="evenodd" />
+            </motion.svg>
 
-          <motion.p
-            className="label relative text-sunset"
-            initial={{ opacity: 0, letterSpacing: "0.1em" }}
-            animate={{ opacity: 1, letterSpacing: "0.5em" }}
-            transition={{ delay: WORD_AT + 0.2, duration: 0.8 }}
-          >
-            Rumo ao topo
-          </motion.p>
+            <motion.p
+              className="font-heading relative max-w-[22rem] text-balance px-6 text-center text-base font-light leading-snug text-ink/85 sm:max-w-none sm:text-lg"
+              initial={{ opacity: 0, y: 6, letterSpacing: "0em" }}
+              animate={{ opacity: 1, y: 0, letterSpacing: "0.04em" }}
+              transition={{ delay: WORD_AT + 0.2, duration: 0.8 }}
+            >
+              Elevando sua marca para o topo do digital
+            </motion.p>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

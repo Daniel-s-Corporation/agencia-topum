@@ -1,7 +1,9 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { LuClapperboard, LuVideoOff } from "react-icons/lu";
+import { MethodMountain } from "@/components/method-mountain";
 import { Reveal, SectionLabel, SectionTitle, panel } from "@/components/ui";
 
 const MISTAKES = [
@@ -48,8 +50,9 @@ const WITHOUT = [
 
 export function Content() {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 70%"] });
   const line = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const [active, setActive] = useState<number | null>(null);
 
   return (
     <section id="conteudo" className="relative overflow-hidden bg-night">
@@ -82,38 +85,85 @@ export function Content() {
           <span className="text-sunset">o cliente presume que a entrega também é.</span>
         </Reveal>
 
-        {/* Method: a route with four base camps */}
-        <div ref={ref} className="relative mt-28">
-          <Reveal>
-            <p className="label text-lavender">O método</p>
-            <h3 className="font-heading mt-3 text-3xl font-semibold text-ink sm:text-4xl">
-              Quatro acampamentos até o topo
-            </h3>
-          </Reveal>
-          <div className="relative mt-12">
-            <div aria-hidden className="absolute left-0 right-0 top-[1.35rem] hidden h-px bg-storm md:block" />
-            <motion.div
-              aria-hidden
-              style={{ scaleX: line }}
-              className="absolute left-0 right-0 top-[1.35rem] hidden h-px origin-left bg-gradient-to-r from-neon via-lavender to-sunset shadow-[0_0_12px_var(--sunset)] md:block"
-            />
-            <ol className="grid gap-10 md:grid-cols-4 md:gap-6">
-              {STEPS.map((s, i) => (
-                <Reveal as="li" key={s.n} delay={i * 0.12} className="relative">
-                  <span className="font-heading relative z-10 grid h-11 w-11 place-items-center rounded-full border border-sunset/70 bg-night text-xs font-semibold text-sunset shadow-[0_0_18px_-2px_var(--pink)]">
-                    {s.n}
-                  </span>
-                  <h4 className="font-heading mt-6 text-xl font-semibold text-ink">{s.title}</h4>
-                  <p className="mt-2 text-sm text-ink/60">{s.text}</p>
-                </Reveal>
-              ))}
-            </ol>
+        {/* Method: a route with four base camps up the mountain */}
+        <div ref={ref} className="relative mt-28 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-4">
+          <div className="relative z-10">
+            <Reveal>
+              <p className="label flex items-center gap-3 text-sunset">
+                O método
+                <span aria-hidden className="h-px w-10 bg-sunset" />
+              </p>
+              <h3 className="font-heading mt-3 text-balance text-3xl font-semibold leading-[1.08] text-ink sm:text-5xl">
+                Quatro acampamentos até o topo
+              </h3>
+              <p className="mt-5 max-w-xl text-ink/65 sm:text-lg">
+                Um método prático e estruturado para posicionar sua marca, produzir conteúdo com
+                direção e transformar comunicação em resultados reais.
+              </p>
+            </Reveal>
+            <div className="relative mt-10">
+              <div aria-hidden className="absolute bottom-6 left-[1.375rem] top-6 w-px bg-storm" />
+              <motion.div
+                aria-hidden
+                style={{ scaleY: line }}
+                className="absolute bottom-6 left-[1.375rem] top-6 w-px origin-top bg-gradient-to-b from-sunset via-pink to-magenta shadow-[0_0_10px_var(--sunset)]"
+              />
+              <ol className="space-y-7">
+                {STEPS.map((s, i) => {
+                  const on = active === i;
+                  return (
+                    <Reveal as="li" key={s.n} delay={i * 0.12} className="relative">
+                      <div
+                        className="flex cursor-default gap-5"
+                        onMouseEnter={() => setActive(i)}
+                        onMouseLeave={() => setActive(null)}
+                      >
+                        <span
+                          className={`font-heading relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 bg-night text-sm font-semibold transition-all duration-300 ${
+                            on
+                              ? "scale-110 border-sunset text-ink shadow-[0_0_26px_0_var(--sunset)]"
+                              : "border-pink/80 text-sunset shadow-[0_0_16px_-4px_var(--pink)]"
+                          }`}
+                        >
+                          {s.n}
+                        </span>
+                        <div className="pt-1">
+                          <h4
+                            className={`font-heading text-xl font-semibold transition-colors duration-300 ${on ? "text-sunset" : "text-ink"}`}
+                          >
+                            {s.title}
+                          </h4>
+                          <p className="mt-1.5 max-w-md text-sm text-ink/60 sm:text-[0.95rem]">{s.text}</p>
+                        </div>
+                      </div>
+                    </Reveal>
+                  );
+                })}
+              </ol>
+            </div>
           </div>
+          <Reveal delay={0.15} className="-mx-5 sm:-mx-8 lg:mx-0 lg:-ml-32 lg:-mr-12 xl:-mr-24">
+            <MethodMountain
+              progress={line}
+              active={active}
+              onActive={setActive}
+              labels={STEPS}
+              className="mx-auto max-w-[52rem] lg:max-w-none"
+            />
+          </Reveal>
         </div>
 
         <div className="mt-24 grid gap-4 lg:grid-cols-2">
           <Reveal className="relative overflow-hidden rounded-2xl border border-haze/60 bg-[linear-gradient(135deg,var(--violet),var(--plum))] p-8 sm:p-10">
-            <p className="label text-sunset">Conteúdo com direção</p>
+            <div className="flex items-center gap-4">
+              <span
+                aria-hidden
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-sunset/40 bg-night/40 text-sunset shadow-[0_0_24px_-6px_var(--sunset)]"
+              >
+                <LuClapperboard className="h-6 w-6" strokeWidth={1.75} />
+              </span>
+              <p className="label text-sunset">Conteúdo com direção</p>
+            </div>
             <ul className="mt-6 space-y-4 text-ink/90">
               {WITH.map((t) => (
                 <li key={t} className="flex gap-3">
@@ -124,7 +174,15 @@ export function Content() {
             </ul>
           </Reveal>
           <Reveal delay={0.1} className="rounded-2xl border border-storm p-8 sm:p-10">
-            <p className="label text-neon">Conteúdo sem direção</p>
+            <div className="flex items-center gap-4">
+              <span
+                aria-hidden
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-storm bg-night/40 text-neon"
+              >
+                <LuVideoOff className="h-6 w-6" strokeWidth={1.75} />
+              </span>
+              <p className="label text-neon">Conteúdo sem direção</p>
+            </div>
             <ul className="mt-6 space-y-4 text-ink/55">
               {WITHOUT.map((t) => (
                 <li key={t} className="flex gap-3">
@@ -143,7 +201,6 @@ export function Content() {
           </p>
           <a
             href="#solucoes"
-            onClick={() => window.dispatchEvent(new CustomEvent("topum:solutions-tab", { detail: "conteudo" }))}
             className="font-heading shrink-0 rounded-full border border-sunset/60 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-sunset hover:text-night"
           >
             Ver planos de conteúdo →
