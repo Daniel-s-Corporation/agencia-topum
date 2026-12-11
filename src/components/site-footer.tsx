@@ -16,8 +16,8 @@ export function SiteFooter() {
         <nav aria-label="Rodapé" className="font-heading grid grid-cols-2 gap-x-12 gap-y-2 text-sm text-ink/70">
           <a href="#essencia" className="hover:text-sunset">Essência</a>
           <a href="#conteudo" className="hover:text-sunset">Conteúdo</a>
-          <a href="#solucoes" className="hover:text-sunset">Soluções</a>
           <a href="#presenca" className="hover:text-sunset">Presença digital</a>
+          <a href="#solucoes" className="hover:text-sunset">Soluções</a>
           <a href="#contato" className="hover:text-sunset">Contato</a>
           <a href="#topo" className="hover:text-sunset">Voltar ao topo ↑</a>
         </nav>

@@ -57,7 +57,7 @@ export function ThemePicker() {
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={`Tema do site: ${current.label}. Trocar tema`}
-        className="grid h-9 w-9 place-items-center rounded-full border border-storm bg-night/50 transition-colors hover:border-sunset"
+        className="font-heading flex h-9 items-center gap-2 rounded-full border border-storm bg-night/50 pl-2.5 pr-3.5 text-xs font-semibold text-ink transition-colors hover:border-sunset"
       >
         <span
           aria-hidden
@@ -66,6 +66,7 @@ export function ThemePicker() {
             background: `conic-gradient(${current.swatches[2]} 0 25%, ${current.swatches[3]} 0 50%, ${current.swatches[1]} 0 75%, ${current.swatches[0]} 0)`,
           }}
         />
+        Tema
       </button>
 
       <AnimatePresence>

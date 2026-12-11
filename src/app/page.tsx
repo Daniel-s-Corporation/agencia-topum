@@ -1,4 +1,4 @@
-import { Altimeter } from "@/components/altimeter";
+import { SectionNav } from "@/components/section-nav";
 import { IntroProvider } from "@/components/intro";
 import { BuildTogether } from "@/components/sections/build-together";
 import { Content } from "@/components/sections/content";
@@ -13,13 +13,13 @@ export default function Home() {
   return (
     <IntroProvider>
       <SiteHeader />
-      <Altimeter />
+      <SectionNav />
       <main>
         <Hero />
         <Essence />
         <Content />
-        <Solutions />
         <Presence />
+        <Solutions />
         <BuildTogether />
       </main>
       <SiteFooter />
